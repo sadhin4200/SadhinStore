@@ -70,13 +70,13 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(22), dp(30), dp(22), dp(24))
         }
-        scroll.addView(content); outer.addView(scroll)
+        scroll.addView(content); outerLayout.addView(scroll)
         navBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER
             setPadding(dp(14), dp(10), dp(14), dp(14))
             background = GradientDrawable().apply { setColor(0xB8FFFFFF.toInt()) }
         }
-        outer.addView(navBar)
+        outerLayout.addView(navBar)
         val frame = android.widget.FrameLayout(this)
         frame.addView(outerLayout)
         frame.addView(splashView())
@@ -301,7 +301,7 @@ class MainActivity : Activity() {
         cell.addView(icon); bounce(icon)
         cell.addView(label(app.name, 17f, true, if (dark) Color.WHITE else 0xFF0F172A.toInt()))
         cell.addView(label(app.tagline, 12f, false, 0xFF64748B.toInt()))
-        outerLayout = LinearLayout(this).apply { setPadding(dp(6), dp(6), dp(6), dp(6)) }
+        val outer = LinearLayout(this).apply { setPadding(dp(6), dp(6), dp(6), dp(6)) }
         outer.addView(cell)
         cell.layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)

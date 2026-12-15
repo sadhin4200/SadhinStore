@@ -71,7 +71,7 @@ class MainActivity : Activity() {
         scroll.addView(content); outer.addView(scroll)
         navBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER
-            setPadding(dp(10), dp(8), dp(10), dp(12))
+            setPadding(dp(10), dp(14), dp(10), dp(18))
             background = GradientDrawable().apply { setColor(0xFF17171F.toInt()) }
         }
         outer.addView(navBar)
@@ -98,17 +98,17 @@ class MainActivity : Activity() {
             cell.addView(ImageView(this).apply {
                 setImageResource(icon)
                 setColorFilter(if (i == tab) 0xFF7DD3FC.toInt() else 0xFFB8B8C4.toInt())
-                layoutParams = LinearLayout.LayoutParams(dp(28), dp(28))
+                layoutParams = LinearLayout.LayoutParams(dp(38), dp(38))
             })
-            cell.addView(label(name, 13f, i == tab,
+            cell.addView(label(name, 15f, i == tab,
                 if (i == tab) 0xFF7DD3FC.toInt() else 0xFFB8B8C4.toInt()))
             navBar.addView(cell); animateIn(cell, i * 80L)
         }
     }
 
     private fun header(titleText: String, sub: String) {
-        val title = label(titleText, 30f, true, Color.WHITE)
-        val subtitle = label(sub, 15f, false, 0xFF7DD3FC.toInt())
+        val title = label(titleText, 26f, true, Color.WHITE)
+        val subtitle = label(sub, 14f, false, 0xFF7DD3FC.toInt())
         content.addView(title); content.addView(subtitle)
         animateIn(title, 0); animateIn(subtitle, 120); pulse(title)
     }
@@ -127,7 +127,7 @@ class MainActivity : Activity() {
             })
         }
         content.addView(chips); animateIn(chips, 300)
-        val suggested = label("Suggested for You", 22f, true, Color.WHITE).apply {
+        val suggested = label("Suggested for You", 20f, true, Color.WHITE).apply {
             gravity = Gravity.START; setPadding(dp(4), dp(14), 0, dp(4)) }
         content.addView(suggested); animateIn(suggested, 320)
         apps.forEachIndexed { index, app ->
@@ -180,7 +180,7 @@ class MainActivity : Activity() {
             "here is made by me, and anyone can install them by scanning a QR code.",
             16f, false, 0xFFE2E8F0.toInt()).apply { gravity = Gravity.START }
         content.addView(about); animateIn(about, 250)
-        val contact = label("Contact", 22f, true, Color.WHITE).apply {
+        val contact = label("Contact", 20f, true, Color.WHITE).apply {
             gravity = Gravity.START; setPadding(0, dp(20), 0, dp(4)) }
         content.addView(contact); animateIn(contact, 350)
         listOf(
@@ -222,7 +222,7 @@ class MainActivity : Activity() {
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             setPadding(dp(14), 0, dp(8), 0)
         }
-        texts.addView(label(app.name, 21f, true, Color.WHITE).apply { gravity = Gravity.START })
+        texts.addView(label(app.name, 18f, true, Color.WHITE).apply { gravity = Gravity.START })
         texts.addView(label(app.tagline, 13f, false, 0xFFB8B8C4.toInt()).apply { gravity = Gravity.START })
         texts.addView(label("5.0 ★  ·  Free", 12f, true, 0xFFFACC15.toInt()).apply { gravity = Gravity.START })
         row.addView(texts)
@@ -280,7 +280,7 @@ class MainActivity : Activity() {
 
         val install = Button(this).apply {
             text = "Install ${app.name}"
-            textSize = 17f; typeface = Typeface.DEFAULT_BOLD; setTextColor(0xFF0F172A.toInt())
+            textSize = 17f; typeface = Typeface.create("sans-serif", Typeface.BOLD); setTextColor(0xFF0F172A.toInt())
             background = GradientDrawable().apply {
                 cornerRadius = dp(30).toFloat(); setColor(Color.WHITE)
             }
@@ -365,7 +365,8 @@ class MainActivity : Activity() {
 
     private fun label(text: String, size: Float, bold: Boolean, color: Int) = TextView(this).apply {
         this.text = text; textSize = size; gravity = Gravity.CENTER; setTextColor(color)
-        if (bold) typeface = Typeface.DEFAULT_BOLD
+        typeface = if (bold) Typeface.create("sans-serif", Typeface.BOLD)
+                   else Typeface.create("sans-serif", Typeface.NORMAL)
         setPadding(0, dp(4), 0, dp(4))
     }
 

@@ -75,8 +75,63 @@ class MainActivity : Activity() {
             background = GradientDrawable().apply { setColor(0xFF17171F.toInt()) }
         }
         outer.addView(navBar)
-        setContentView(outer)
+        val frame = android.widget.FrameLayout(this)
+        frame.addView(outer)
+        frame.addView(splashView())
+        setContentView(frame)
         render()
+    }
+
+    private fun splashView(): View {
+        val splash = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+            setBackgroundColor(0xFF0B0B0F.toInt())
+            layoutParams = android.widget.FrameLayout.LayoutParams(
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                android.widget.FrameLayout.LayoutParams.MATCH_PARENT)
+        }
+        val hammer = ImageView(this).apply {
+            setImageResource(R.drawable.ic_hammer); setColorFilter(0xFFF59E0B.toInt())
+            layoutParams = LinearLayout.LayoutParams(dp(110), dp(110))
+            pivotX = dp(20).toFloat(); pivotY = dp(90).toFloat()
+            rotation = -38f; alpha = 0f; translationY = -dp(50).toFloat()
+        }
+        val ring = View(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL; setStroke(dp(3), 0xFF38BDF8.toInt())
+                setColor(Color.TRANSPARENT)
+            }
+            layoutParams = LinearLayout.LayoutParams(dp(90), dp(90))
+            scaleX = 0.2f; scaleY = 0.2f; alpha = 0f
+        }
+        val name = label("Sadhin Build", 36f, true, Color.WHITE).apply {
+            alpha = 0f; translationY = dp(30).toFloat(); letterSpacing = 0.35f
+        }
+        val sub = label("Apps by MD SADIQUL ISLAM", 15f, false, 0xFF7DD3FC.toInt()).apply {
+            alpha = 0f; translationY = dp(20).toFloat()
+        }
+        splash.addView(hammer); splash.addView(ring); splash.addView(name); splash.addView(sub)
+        hammer.animate().alpha(1f).rotation(10f).translationY(0f).setDuration(650)
+            .setInterpolator(OvershootInterpolator(1.6f)).withEndAction {
+                hammer.animate().rotation(0f).scaleX(1.08f).scaleY(1.08f).setDuration(220)
+                    .withEndAction {
+                        hammer.animate().scaleX(1f).scaleY(1f).setDuration(200).start()
+                    }.start()
+                ring.alpha = 1f
+                ring.animate().scaleX(2.4f).scaleY(2.4f).alpha(0f).setDuration(750).start()
+                name.animate().alpha(1f).translationY(0f).setStartDelay(150).setDuration(800)
+                    .setInterpolator(DecelerateInterpolator()).start()
+                ObjectAnimator.ofFloat(name, "letterSpacing", 0.35f, 0.02f).apply {
+                    duration = 800; startDelay = 150; start()
+                }
+                sub.animate().alpha(1f).translationY(0f).setStartDelay(450).setDuration(700).start()
+            }.start()
+        splash.postDelayed({
+            splash.animate().alpha(0f).setDuration(550).withEndAction {
+                (splash.parent as? android.view.ViewGroup)?.removeView(splash)
+            }.start()
+        }, 2400)
+        return splash
     }
 
     private fun render() {

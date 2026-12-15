@@ -49,7 +49,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         val scroll = ScrollView(this).apply {
             background = GradientDrawable().apply {
-                colors = intArrayOf(0xFF020617.toInt(), 0xFF0F172A.toInt(), 0xFF1E1B4B.toInt())
+                colors = intArrayOf(0xFF0B0B0F.toInt(), 0xFF121218.toInt(), 0xFF0B0B0F.toInt())
                 orientation = GradientDrawable.Orientation.TL_BR
             }
             isFillViewport = true
@@ -60,18 +60,39 @@ class MainActivity : Activity() {
         }
         scroll.addView(root)
 
-        val title = label("Sadhin Build", 42f, true, Color.WHITE)
-        val subtitle = label("Apps by MD SADIQUL ISLAM", 16f, false, 0xFF7DD3FC.toInt())
-        val hint = label("Scan a QR code to install directly", 14f, false, 0xFF94A3B8.toInt())
+        val title = label("🔨  Sadhin Build", 30f, true, Color.WHITE)
+        val subtitle = label("Featured apps by MD SADIQUL ISLAM", 15f, false, 0xFF7DD3FC.toInt())
+        val hint = label("Tap an app — QR code & install link will show", 13f, false, 0xFF94A3B8.toInt())
         root.addView(title); root.addView(subtitle); root.addView(hint)
         animateIn(title, 0); animateIn(subtitle, 120); animateIn(hint, 240)
         pulse(title)
 
+        val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
+        listOf("📊 Top charts", "🆕 New", "⭐ Featured").forEach { c ->
+            chips.addView(label(c, 14f, true, Color.WHITE).apply {
+                background = GradientDrawable().apply { cornerRadius = dp(22).toFloat(); setColor(0xFF23232B.toInt()) }
+                setPadding(dp(16), dp(10), dp(16), dp(10))
+                val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                lp.setMargins(dp(5), dp(12), dp(5), dp(6)); layoutParams = lp
+            })
+        }
+        root.addView(chips); animateIn(chips, 300)
+        val suggested = label("Suggested for You", 22f, true, Color.WHITE).apply { gravity = Gravity.START; setPadding(dp(4), dp(14), 0, dp(4)) }
+        root.addView(suggested); animateIn(suggested, 320)
         apps.forEachIndexed { index, app ->
             val row = appRow(app)
             root.addView(row)
             animateIn(row, 350L + index * 150L)
         }
+        val nav = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
+        listOf("🎮\nGames", "▦\nApps", "🔍\nSearch", "👤\nYou").forEachIndexed { i, n ->
+            nav.addView(label(n, 13f, i == 1, if (i == 1) 0xFF7DD3FC.toInt() else 0xFFB8B8C4.toInt()).apply {
+                if (i == 1) background = GradientDrawable().apply { cornerRadius = dp(24).toFloat(); setColor(0xFF123A5C.toInt()) }
+                setPadding(dp(18), dp(8), dp(18), dp(8))
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            })
+        }
+        root.addView(nav); animateIn(nav, 1100)
         val footer = label("Gaibandha Govt. College · Degree 2nd Year", 13f, false, 0xFF64748B.toInt())
         root.addView(footer); animateIn(footer, 1200)
         setContentView(scroll)
@@ -83,9 +104,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(18), dp(16), dp(18), dp(16))
             background = GradientDrawable().apply {
-                cornerRadius = dp(24).toFloat(); colors = app.colors
-                orientation = GradientDrawable.Orientation.TL_BR
-                setStroke(dp(1), 0x66FFFFFF.toInt())
+                cornerRadius = dp(20).toFloat(); setColor(0xFF17171F.toInt())
             }
             elevation = dp(10).toFloat()
             val p = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
@@ -93,7 +112,13 @@ class MainActivity : Activity() {
             isClickable = true
             setOnClickListener { pressBounce(this); showDetail(app) }
         }
-        val icon = label(app.emoji, 36f, false, Color.WHITE)
+        val icon = label(app.emoji, 34f, false, Color.WHITE).apply {
+            background = GradientDrawable().apply {
+                cornerRadius = dp(18).toFloat(); colors = app.colors
+                orientation = GradientDrawable.Orientation.TL_BR
+            }
+            layoutParams = LinearLayout.LayoutParams(dp(68), dp(68))
+        }
         row.addView(icon); bounce(icon)
         val texts = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -101,9 +126,13 @@ class MainActivity : Activity() {
             setPadding(dp(14), 0, dp(8), 0)
         }
         texts.addView(label(app.name, 21f, true, Color.WHITE).apply { gravity = Gravity.START })
-        texts.addView(label(app.tagline, 13f, false, 0xFFE0F2FE.toInt()).apply { gravity = Gravity.START })
+        texts.addView(label(app.tagline, 13f, false, 0xFFB8B8C4.toInt()).apply { gravity = Gravity.START })
+        texts.addView(label("5.0 ★  ·  Free", 12f, true, 0xFFFACC15.toInt()).apply { gravity = Gravity.START })
         row.addView(texts)
-        row.addView(label("›", 34f, true, Color.WHITE))
+        row.addView(label("Install", 14f, true, 0xFF0B0B0F.toInt()).apply {
+            background = GradientDrawable().apply { cornerRadius = dp(20).toFloat(); setColor(0xFFA8E6CF.toInt()) }
+            setPadding(dp(16), dp(9), dp(16), dp(9))
+        })
         return row
     }
 

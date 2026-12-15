@@ -180,7 +180,7 @@ class MainActivity : Activity() {
             }
             cell.addView(ImageView(this).apply {
                 setImageResource(icon)
-                setColorFilter(if (i == tab) Color.WHITE else 0xFF64748B.toInt())
+                setColorFilter(if (i == tab) Color.WHITE else 0xE6FFFFFF.toInt())
                 layoutParams = LinearLayout.LayoutParams(dp(30), dp(30))
             })
             navBar.addView(cell)
@@ -189,7 +189,7 @@ class MainActivity : Activity() {
 
     private fun header(titleText: String, sub: String) {
         val toggle = label(if (dark) "Light" else "Dark", 14f, true,
-            if (dark) Color.WHITE else 0xFF0F172A.toInt()).apply {
+            Color.WHITE).apply {
             background = GradientDrawable().apply {
                 cornerRadius = dp(22).toFloat()
                 setColor(if (dark) 0xB8334A6B.toInt() else 0xB8FFFFFF.toInt())
@@ -201,7 +201,7 @@ class MainActivity : Activity() {
             setOnClickListener { dark = !dark; render() }
         }
         content.addView(toggle); animateIn(toggle, 0)
-        val title = label(titleText, 26f, true, if (dark) Color.WHITE else 0xFF0F172A.toInt())
+        val title = label(titleText, 26f, true, Color.WHITE)
         val subtitle = label(sub, 14f, false, 0xFF7DD3FC.toInt())
         content.addView(title); content.addView(subtitle)
         animateIn(title, 0); animateIn(subtitle, 120); pulse(title)
@@ -213,7 +213,7 @@ class MainActivity : Activity() {
         content.addView(hint); animateIn(hint, 240)
         val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
         listOf("Top charts", "New", "Featured").forEach { c ->
-            chips.addView(label(c, 14f, true, 0xFF0F172A.toInt()).apply {
+            chips.addView(label(c, 14f, true, Color.WHITE).apply {
                 background = GradientDrawable().apply { cornerRadius = dp(22).toFloat(); colors = intArrayOf(0x4DFFFFFF.toInt(), 0x1AFFFFFF.toInt()); orientation = GradientDrawable.Orientation.TL_BR; setStroke(dp(2), 0xB3FFFFFF.toInt()) }
                 setPadding(dp(16), dp(10), dp(16), dp(10))
                 val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
@@ -221,7 +221,7 @@ class MainActivity : Activity() {
             })
         }
         content.addView(chips); animateIn(chips, 300)
-        val suggested = label("Suggested for You", 20f, true, if (dark) Color.WHITE else 0xFF0F172A.toInt()).apply {
+        val suggested = label("Suggested for You", 20f, true, Color.WHITE).apply {
             gravity = Gravity.START; setPadding(dp(4), dp(14), 0, dp(4)) }
         content.addView(suggested); animateIn(suggested, 320)
         apps.chunked(2).forEachIndexed { r, pair ->
@@ -239,7 +239,7 @@ class MainActivity : Activity() {
 
     private fun gamesPage() {
         header("Games", "Games by MD SADIQUL ISLAM")
-        val empty = label("No games yet.\nNew games will appear here soon.", 17f, false, 0xFF64748B.toInt())
+        val empty = label("No games yet.\nNew games will appear here soon.", 17f, false, 0xE6FFFFFF.toInt())
         content.addView(empty); animateIn(empty, 250)
     }
 
@@ -258,7 +258,7 @@ class MainActivity : Activity() {
             results.removeAllViews()
             val found = apps.filter { it.name.contains(q, true) || it.tagline.contains(q, true) }
             if (found.isEmpty()) results.addView(
-                label("No app found", 16f, false, 0xFF64748B.toInt()))
+                label("No app found", 16f, false, 0xE6FFFFFF.toInt()))
             found.forEachIndexed { i, app ->
                 val row = appRow(app); results.addView(row); animateIn(row, i * 120L)
             }
@@ -293,7 +293,7 @@ class MainActivity : Activity() {
         }
         box.addView(photo); 
         box.addView(label("MD SADIQUL ISLAM", 24f, true,
-            if (dark) Color.WHITE else 0xFF0F172A.toInt()))
+            Color.WHITE))
         box.addView(label("App Developer & Builder", 15f, true, 0xFF0A84FF.toInt()))
         box.addView(label(
             "I build practical Android apps with clean design, fast performance " +
@@ -400,8 +400,8 @@ class MainActivity : Activity() {
             layoutParams = LinearLayout.LayoutParams(dp(84), dp(84))
         }
         cell.addView(icon); 
-        cell.addView(label(app.name, 17f, true, if (dark) Color.WHITE else 0xFF0F172A.toInt()))
-        cell.addView(label(app.tagline, 12f, false, 0xFF64748B.toInt()))
+        cell.addView(label(app.name, 17f, true, Color.WHITE))
+        cell.addView(label(app.tagline, 12f, false, 0xE6FFFFFF.toInt()))
         val outer = LinearLayout(this).apply { setPadding(dp(6), dp(6), dp(6), dp(6)) }
         outer.addView(cell)
         cell.layoutParams = LinearLayout.LayoutParams(
@@ -439,7 +439,7 @@ class MainActivity : Activity() {
             setPadding(dp(14), 0, dp(8), 0)
         }
         texts.addView(label(app.name, 18f, true, 0xFF0F172A.toInt()).apply { gravity = Gravity.START })
-        texts.addView(label(app.tagline, 13f, false, 0xFF64748B.toInt()).apply { gravity = Gravity.START })
+        texts.addView(label(app.tagline, 13f, false, 0xE6FFFFFF.toInt()).apply { gravity = Gravity.START })
         texts.addView(label("5.0 ★  ·  Free", 12f, true, 0xFFFACC15.toInt()).apply { gravity = Gravity.START })
         row.addView(texts)
         row.addView(label("Install", 14f, true, 0xFF0B0B0F.toInt()).apply {
@@ -573,9 +573,16 @@ class MainActivity : Activity() {
     }
 
     private fun pressBounce(view: View) {
-        view.animate().scaleX(0.92f).scaleY(0.92f).setDuration(90).withEndAction {
-            view.animate().scaleX(1f).scaleY(1f).setDuration(260)
-                .setInterpolator(OvershootInterpolator(2.2f)).start()
+        // Jelly: squash, then springy wobble back
+        view.animate().scaleX(0.94f).scaleY(0.90f).setDuration(110).withEndAction {
+            view.animate().scaleX(1.04f).scaleY(1.06f).setDuration(180)
+                .setInterpolator(OvershootInterpolator(3.5f)).withEndAction {
+                    view.animate().scaleX(0.99f).scaleY(0.99f).setDuration(140)
+                        .setInterpolator(OvershootInterpolator(2.5f)).withEndAction {
+                            view.animate().scaleX(1f).scaleY(1f).setDuration(160)
+                                .setInterpolator(OvershootInterpolator(2f)).start()
+                        }.start()
+                }.start()
         }.start()
     }
 

@@ -19,56 +19,106 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.EditText
+import android.text.Editable
+import android.text.TextWatcher
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.qrcode.QRCodeWriter
 
 data class StoreApp(
-    val name: String, val tagline: String, val emoji: String,
+    val name: String, val tagline: String, val iconRes: Int,
     val downloadUrl: String, val colors: IntArray
 )
 
 /** Sadhin Build — professional, animation-rich app store with QR installs. */
 class MainActivity : Activity() {
+    private var tab = 1
+    private lateinit var content: LinearLayout
+    private lateinit var navBar: LinearLayout
 
     private val apps = listOf(
-        StoreApp("GestureControl", "Hands-free phone control with hand gestures", "✋",
+        StoreApp("GestureControl", "Hands-free phone control with hand gestures", R.drawable.ic_hand,
             "https://github.com/sadhin4200/Guester-control-liquid/releases/download/latest/GestureControl.apk",
             intArrayOf(0xFF0EA5E9.toInt(), 0xFF6366F1.toInt())),
-        StoreApp("Karbar", "Seller & delivery marketing app", "🛒",
+        StoreApp("Karbar", "Seller & delivery marketing app", R.drawable.ic_cart,
             "https://github.com/sadhin4200/Karbar/releases/download/latest/Karbar.apk",
             intArrayOf(0xFF0B3D91.toInt(), 0xFFFF9E00.toInt())),
-        StoreApp("MemeKeys", "Every alphabet, its own meme sound", "🎹",
+        StoreApp("MemeKeys", "Every alphabet, its own meme sound", R.drawable.ic_keys,
             "https://github.com/sadhin4200/MemeKeys/releases/download/latest/MemeKeys.apk",
             intArrayOf(0xFF7C3AED.toInt(), 0xFFDB2777.toInt())),
-        StoreApp("Sadhin Build", "This store itself — share it with anyone", "🏪",
+        StoreApp("Sadhin Build", "This store itself — share it with anyone", R.drawable.ic_hammer,
             "https://github.com/sadhin4200/SadhinStore/releases/download/latest/SadhinStore.apk",
             intArrayOf(0xFF0F766E.toInt(), 0xFF38BDF8.toInt()))
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val scroll = ScrollView(this).apply {
+        val outer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
             background = GradientDrawable().apply {
                 colors = intArrayOf(0xFF0B0B0F.toInt(), 0xFF121218.toInt(), 0xFF0B0B0F.toInt())
                 orientation = GradientDrawable.Orientation.TL_BR
             }
+        }
+        val scroll = ScrollView(this).apply {
             isFillViewport = true
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
         }
-        val root = LinearLayout(this).apply {
+        content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(22), dp(30), dp(22), dp(30))
+            setPadding(dp(22), dp(30), dp(22), dp(24))
         }
-        scroll.addView(root)
+        scroll.addView(content); outer.addView(scroll)
+        navBar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER
+            setPadding(dp(10), dp(8), dp(10), dp(12))
+            background = GradientDrawable().apply { setColor(0xFF17171F.toInt()) }
+        }
+        outer.addView(navBar)
+        setContentView(outer)
+        render()
+    }
 
-        val title = label("🔨  Sadhin Build", 30f, true, Color.WHITE)
-        val subtitle = label("Featured apps by MD SADIQUL ISLAM", 15f, false, 0xFF7DD3FC.toInt())
+    private fun render() {
+        content.removeAllViews(); navBar.removeAllViews()
+        when (tab) {
+            0 -> gamesPage(); 2 -> searchPage(); 3 -> youPage(); else -> appsPage()
+        }
+        val items = listOf(R.drawable.ic_games to "Games", R.drawable.ic_apps to "Apps",
+            R.drawable.ic_search to "Search", R.drawable.ic_you to "You")
+        items.forEachIndexed { i, (icon, name) ->
+            val cell = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                setPadding(dp(6), dp(6), dp(6), dp(6)); isClickable = true
+                if (i == tab) background = GradientDrawable().apply {
+                    cornerRadius = dp(24).toFloat(); setColor(0xFF123A5C.toInt()) }
+                setOnClickListener { pressBounce(this); tab = i; render() }
+            }
+            cell.addView(ImageView(this).apply {
+                setImageResource(icon)
+                setColorFilter(if (i == tab) 0xFF7DD3FC.toInt() else 0xFFB8B8C4.toInt())
+                layoutParams = LinearLayout.LayoutParams(dp(28), dp(28))
+            })
+            cell.addView(label(name, 13f, i == tab,
+                if (i == tab) 0xFF7DD3FC.toInt() else 0xFFB8B8C4.toInt()))
+            navBar.addView(cell); animateIn(cell, i * 80L)
+        }
+    }
+
+    private fun header(titleText: String, sub: String) {
+        val title = label(titleText, 30f, true, Color.WHITE)
+        val subtitle = label(sub, 15f, false, 0xFF7DD3FC.toInt())
+        content.addView(title); content.addView(subtitle)
+        animateIn(title, 0); animateIn(subtitle, 120); pulse(title)
+    }
+
+    private fun appsPage() {
+        header("Sadhin Build", "Featured apps by MD SADIQUL ISLAM")
         val hint = label("Tap an app — QR code & install link will show", 13f, false, 0xFF94A3B8.toInt())
-        root.addView(title); root.addView(subtitle); root.addView(hint)
-        animateIn(title, 0); animateIn(subtitle, 120); animateIn(hint, 240)
-        pulse(title)
-
+        content.addView(hint); animateIn(hint, 240)
         val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
-        listOf("📊 Top charts", "🆕 New", "⭐ Featured").forEach { c ->
+        listOf("Top charts", "New", "Featured").forEach { c ->
             chips.addView(label(c, 14f, true, Color.WHITE).apply {
                 background = GradientDrawable().apply { cornerRadius = dp(22).toFloat(); setColor(0xFF23232B.toInt()) }
                 setPadding(dp(16), dp(10), dp(16), dp(10))
@@ -76,26 +126,71 @@ class MainActivity : Activity() {
                 lp.setMargins(dp(5), dp(12), dp(5), dp(6)); layoutParams = lp
             })
         }
-        root.addView(chips); animateIn(chips, 300)
-        val suggested = label("Suggested for You", 22f, true, Color.WHITE).apply { gravity = Gravity.START; setPadding(dp(4), dp(14), 0, dp(4)) }
-        root.addView(suggested); animateIn(suggested, 320)
+        content.addView(chips); animateIn(chips, 300)
+        val suggested = label("Suggested for You", 22f, true, Color.WHITE).apply {
+            gravity = Gravity.START; setPadding(dp(4), dp(14), 0, dp(4)) }
+        content.addView(suggested); animateIn(suggested, 320)
         apps.forEachIndexed { index, app ->
-            val row = appRow(app)
-            root.addView(row)
+            val row = appRow(app); content.addView(row)
             animateIn(row, 350L + index * 150L)
         }
-        val nav = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
-        listOf("🎮\nGames", "▦\nApps", "🔍\nSearch", "👤\nYou").forEachIndexed { i, n ->
-            nav.addView(label(n, 13f, i == 1, if (i == 1) 0xFF7DD3FC.toInt() else 0xFFB8B8C4.toInt()).apply {
-                if (i == 1) background = GradientDrawable().apply { cornerRadius = dp(24).toFloat(); setColor(0xFF123A5C.toInt()) }
-                setPadding(dp(18), dp(8), dp(18), dp(8))
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-            })
+    }
+
+    private fun gamesPage() {
+        header("Games", "Games by MD SADIQUL ISLAM")
+        val empty = label("No games yet.\nNew games will appear here soon.", 17f, false, 0xFFB8B8C4.toInt())
+        content.addView(empty); animateIn(empty, 250)
+    }
+
+    private fun searchPage() {
+        header("Search", "Find apps in Sadhin Build")
+        val results = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val input = EditText(this).apply {
+            hint = "Search apps..."; setTextColor(Color.WHITE); setHintTextColor(0xFF94A3B8.toInt())
+            textSize = 17f; setPadding(dp(20), dp(16), dp(20), dp(16))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(28).toFloat(); setColor(0xFF23232B.toInt()) }
+            val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            lp.setMargins(0, dp(16), 0, dp(10)); layoutParams = lp
         }
-        root.addView(nav); animateIn(nav, 1100)
-        val footer = label("Gaibandha Govt. College · Degree 2nd Year", 13f, false, 0xFF64748B.toInt())
-        root.addView(footer); animateIn(footer, 1200)
-        setContentView(scroll)
+        fun show(q: String) {
+            results.removeAllViews()
+            val found = apps.filter { it.name.contains(q, true) || it.tagline.contains(q, true) }
+            if (found.isEmpty()) results.addView(
+                label("No app found", 16f, false, 0xFFB8B8C4.toInt()))
+            found.forEachIndexed { i, app ->
+                val row = appRow(app); results.addView(row); animateIn(row, i * 120L)
+            }
+        }
+        input.addTextChangedListener(object : TextWatcher {
+            override fun afterTextChanged(e: Editable?) { show(e?.toString() ?: "") }
+            override fun beforeTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) {}
+            override fun onTextChanged(c: CharSequence?, a: Int, b: Int, d: Int) {}
+        })
+        content.addView(input); animateIn(input, 200)
+        content.addView(results); show("")
+    }
+
+    private fun youPage() {
+        header("About Me", "MD SADIQUL ISLAM")
+        val about = label(
+            "I am MD SADIQUL ISLAM, an app developer and builder. " +
+            "I build practical Android apps with clean design, fast performance " +
+            "and smooth animation. Sadhin Build is my own app store — every app " +
+            "here is made by me, and anyone can install them by scanning a QR code.",
+            16f, false, 0xFFE2E8F0.toInt()).apply { gravity = Gravity.START }
+        content.addView(about); animateIn(about, 250)
+        val contact = label("Contact", 22f, true, Color.WHITE).apply {
+            gravity = Gravity.START; setPadding(0, dp(20), 0, dp(4)) }
+        content.addView(contact); animateIn(contact, 350)
+        listOf(
+            "Email: mdsadikul0islam@gmail.com",
+            "GitHub: github.com/sadhin4200",
+            "Address: Gaibandha, Bangladesh"
+        ).forEachIndexed { i, line ->
+            val v = label(line, 16f, false, 0xFF7DD3FC.toInt()).apply { gravity = Gravity.START }
+            content.addView(v); animateIn(v, 420L + i * 120L)
+        }
     }
 
     private fun appRow(app: StoreApp): View {
@@ -112,7 +207,9 @@ class MainActivity : Activity() {
             isClickable = true
             setOnClickListener { pressBounce(this); showDetail(app) }
         }
-        val icon = label(app.emoji, 34f, false, Color.WHITE).apply {
+        val icon = ImageView(this).apply {
+            setImageResource(app.iconRes); setColorFilter(Color.WHITE)
+            setPadding(dp(16), dp(16), dp(16), dp(16))
             background = GradientDrawable().apply {
                 cornerRadius = dp(18).toFloat(); colors = app.colors
                 orientation = GradientDrawable.Orientation.TL_BR
@@ -162,8 +259,11 @@ class MainActivity : Activity() {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
             p.setMargins(0, dp(14), 0, dp(14)); layoutParams = p
         }
-        val emoji = label(app.emoji, 44f, false, Color.WHITE)
-        card.addView(emoji); bounce(emoji)
+        val icon = ImageView(this).apply {
+            setImageResource(app.iconRes); setColorFilter(Color.WHITE)
+            layoutParams = LinearLayout.LayoutParams(dp(64), dp(64))
+        }
+        card.addView(icon); bounce(icon)
         card.addView(label(app.name, 28f, true, Color.WHITE))
         card.addView(label(app.tagline, 15f, false, 0xFFE0F2FE.toInt()))
 
@@ -179,7 +279,7 @@ class MainActivity : Activity() {
         card.addView(qr); floaty(qr)
 
         val install = Button(this).apply {
-            text = "⬇  Install ${app.name}"
+            text = "Install ${app.name}"
             textSize = 17f; typeface = Typeface.DEFAULT_BOLD; setTextColor(0xFF0F172A.toInt())
             background = GradientDrawable().apply {
                 cornerRadius = dp(30).toFloat(); setColor(Color.WHITE)

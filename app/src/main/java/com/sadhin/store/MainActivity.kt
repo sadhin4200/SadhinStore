@@ -33,12 +33,25 @@ data class StoreApp(
 /** Sadhin Build — professional, animation-rich app store with QR installs. */
 class MainActivity : Activity() {
     private var tab = 1
+    private var admin = false
+    private val prefs by lazy { getSharedPreferences("sadhin_build", MODE_PRIVATE) }
+    private val apps: List<StoreApp> get() {
+        val custom = prefs.getString("custom_apps", "") ?: ""
+        val removed = (prefs.getString("removed_apps", "") ?: "").split("|").toSet()
+        val list = defaultApps.filter { it.name !in removed }.toMutableList()
+        custom.split("\n").filter { it.isNotBlank() }.forEach { line ->
+            val parts = line.split("|")
+            if (parts.size >= 3) list.add(StoreApp(parts[0], parts[1], R.drawable.ic_apps,
+                parts[2], intArrayOf(0xFF0A84FF.toInt(), 0xFF5E5CE6.toInt())))
+        }
+        return list
+    }
     private var dark = false
     private lateinit var content: LinearLayout
     private lateinit var navBar: LinearLayout
     private lateinit var outerLayout: LinearLayout
 
-    private val apps = listOf(
+    private val defaultApps = listOf(
         StoreApp("GestureControl", "Hands-free phone control with hand gestures", R.drawable.ic_hand,
             "https://github.com/sadhin4200/Guester-control-liquid/releases/download/latest/GestureControl.apk",
             intArrayOf(0xFF0EA5E9.toInt(), 0xFF6366F1.toInt())),
@@ -261,24 +274,112 @@ class MainActivity : Activity() {
 
     private fun youPage() {
         header("About Me", "MD SADIQUL ISLAM")
-        val about = label(
-            "I am MD SADIQUL ISLAM, an app developer and builder. " +
-            "I build practical Android apps with clean design, fast performance " +
-            "and smooth animation. Sadhin Build is my own app store — every app " +
-            "here is made by me, and anyone can install them by scanning a QR code.",
-            16f, false, 0xFFE2E8F0.toInt()).apply { gravity = Gravity.START }
-        content.addView(about); animateIn(about, 250)
-        val contact = label("Contact", 20f, true, Color.WHITE).apply {
-            gravity = Gravity.START; setPadding(0, dp(20), 0, dp(4)) }
-        content.addView(contact); animateIn(contact, 350)
-        listOf(
-            "Email: mdsadikul0islam@gmail.com",
-            "GitHub: github.com/sadhin4200",
-            "Address: Gaibandha, Bangladesh"
-        ).forEachIndexed { i, line ->
-            val v = label(line, 16f, false, 0xFF7DD3FC.toInt()).apply { gravity = Gravity.START }
-            content.addView(v); animateIn(v, 420L + i * 120L)
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+            setPadding(dp(24), dp(28), dp(24), dp(28))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(32).toFloat()
+                setColor(if (dark) 0xB81E293B.toInt() else 0xB8FFFFFF.toInt())
+                setStroke(dp(1), 0xFFFFFFFF.toInt())
+            }
+            elevation = dp(14).toFloat()
         }
+        val photo = ImageView(this).apply {
+            setImageResource(R.drawable.about)
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            background = GradientDrawable().apply { shape = GradientDrawable.OVAL }
+            clipToOutline = true
+            layoutParams = LinearLayout.LayoutParams(dp(140), dp(140))
+        }
+        box.addView(photo); bounce(photo)
+        box.addView(label("MD SADIQUL ISLAM", 24f, true,
+            if (dark) Color.WHITE else 0xFF0F172A.toInt()))
+        box.addView(label("App Developer & Builder", 15f, true, 0xFF0A84FF.toInt()))
+        box.addView(label(
+            "I build practical Android apps with clean design, fast performance " +
+            "and smooth Liquid Glass animation. Sadhin Build is my own app store — " +
+            "every app here is made by me, installable by scanning a QR code.",
+            15f, false, if (dark) 0xFFE2E8F0.toInt() else 0xFF334155.toInt()))
+        box.addView(label("Email: mdsadikul0islam@gmail.com", 15f, false, 0xFF0A84FF.toInt()))
+        box.addView(label("GitHub: github.com/sadhin4200", 15f, false, 0xFF0A84FF.toInt()))
+        box.addView(label("Address: Gaibandha, Bangladesh", 15f, false,
+            if (dark) 0xFFE2E8F0.toInt() else 0xFF334155.toInt()))
+        val adminBtn = Button(this).apply {
+            text = if (admin) "Admin Panel (Logged In)" else "Admin Login"
+            textSize = 15f; typeface = Typeface.create("sans-serif", Typeface.BOLD)
+            setTextColor(Color.WHITE)
+            background = GradientDrawable().apply {
+                cornerRadius = dp(26).toFloat(); setColor(0xFF0A84FF.toInt()) }
+            setPadding(dp(28), dp(13), dp(28), dp(13))
+            val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            lp.setMargins(0, dp(18), 0, 0); layoutParams = lp
+            setOnClickListener { if (admin) adminPanel() else adminLogin() }
+        }
+        box.addView(adminBtn)
+        content.addView(box); animateIn(box, 250)
+    }
+
+    private fun inputField(hintText: String, password: Boolean = false) = EditText(this).apply {
+        hint = hintText; textSize = 16f
+        if (password) inputType = android.text.InputType.TYPE_CLASS_TEXT or
+            android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+        setPadding(dp(18), dp(14), dp(18), dp(14))
+        background = GradientDrawable().apply {
+            cornerRadius = dp(20).toFloat(); setColor(0xE6FFFFFF.toInt()) }
+        val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        lp.setMargins(dp(20), dp(8), dp(20), dp(8)); layoutParams = lp
+    }
+
+    private fun adminLogin() {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(16), 0, dp(8)) }
+        val user = inputField("Username"); val pass = inputField("Password", true)
+        box.addView(user); box.addView(pass)
+        android.app.AlertDialog.Builder(this).setTitle("Admin Login").setView(box)
+            .setPositiveButton("Login") { _, _ ->
+                val savedUser = prefs.getString("admin_user", "sadhin")
+                val savedPass = prefs.getString("admin_pass", "sadhin123")
+                if (user.text.toString() == savedUser && pass.text.toString() == savedPass) {
+                    admin = true; render(); adminPanel()
+                } else android.widget.Toast.makeText(this, "Wrong username or password",
+                    android.widget.Toast.LENGTH_LONG).show()
+            }.setNegativeButton("Cancel", null).show()
+    }
+
+    private fun adminPanel() {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(0, dp(12), 0, dp(8)) }
+        val name = inputField("App name"); val desc = inputField("Description")
+        val link = inputField("Download link (APK URL)")
+        box.addView(name); box.addView(desc); box.addView(link)
+        apps.forEach { app ->
+            box.addView(Button(this).apply {
+                text = "Remove: ${app.name}"; textSize = 14f
+                setOnClickListener {
+                    val custom = prefs.getString("custom_apps", "") ?: ""
+                    if (custom.lines().any { it.startsWith(app.name + "|") }) {
+                        prefs.edit().putString("custom_apps",
+                            custom.lines().filter { !it.startsWith(app.name + "|") }
+                                .joinToString("\n")).apply()
+                    } else {
+                        val removed = prefs.getString("removed_apps", "") ?: ""
+                        prefs.edit().putString("removed_apps",
+                            if (removed.isEmpty()) app.name else "$removed|${app.name}").apply()
+                    }
+                    render()
+                    android.widget.Toast.makeText(this@MainActivity,
+                        "${app.name} removed", android.widget.Toast.LENGTH_SHORT).show()
+                }
+            })
+        }
+        android.app.AlertDialog.Builder(this).setTitle("Admin Panel").setView(box)
+            .setPositiveButton("Add App") { _, _ ->
+                if (name.text.isNotBlank() && link.text.isNotBlank()) {
+                    val custom = prefs.getString("custom_apps", "") ?: ""
+                    val entry = "${name.text}|${desc.text}|${link.text}"
+                    prefs.edit().putString("custom_apps",
+                        if (custom.isEmpty()) entry else "$custom\n$entry").apply()
+                    tab = 1; render()
+                }
+            }.setNegativeButton("Close", null).show()
     }
 
     private fun appCell(app: StoreApp): View {

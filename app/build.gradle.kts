@@ -5,6 +5,8 @@ tasks.register("decodeBrandAssets") { doLast {
  val out = File(projectDir, "src/main/res/drawable-nodpi"); out.mkdirs()
  val b64 = File(projectDir, "../brand/logo.jpg.b64")
  if (b64.exists()) File(out, "logo.jpg").writeBytes(Base64.getMimeDecoder().decode(b64.readText()))
+ val about = File(projectDir, "../brand/about.png.b64")
+ if (about.exists()) File(out, "about.png").writeBytes(Base64.getMimeDecoder().decode(about.readText()))
 }}
 tasks.named("preBuild") { dependsOn("decodeBrandAssets") }
 android { namespace="com.sadhin.store"; compileSdk=34

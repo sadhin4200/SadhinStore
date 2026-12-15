@@ -68,13 +68,53 @@ class MainActivity : Activity() {
         pulse(title)
 
         apps.forEachIndexed { index, app ->
-            val card = appCard(app)
-            root.addView(card)
-            animateIn(card, 350L + index * 180L)
+            val row = appRow(app)
+            root.addView(row)
+            animateIn(row, 350L + index * 150L)
         }
         val footer = label("Gaibandha Govt. College · Degree 2nd Year", 13f, false, 0xFF64748B.toInt())
         root.addView(footer); animateIn(footer, 1200)
         setContentView(scroll)
+    }
+
+    private fun appRow(app: StoreApp): View {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(18), dp(16), dp(18), dp(16))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(24).toFloat(); colors = app.colors
+                orientation = GradientDrawable.Orientation.TL_BR
+                setStroke(dp(1), 0x66FFFFFF.toInt())
+            }
+            elevation = dp(10).toFloat()
+            val p = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            p.setMargins(0, dp(8), 0, dp(8)); layoutParams = p
+            isClickable = true
+            setOnClickListener { pressBounce(this); showDetail(app) }
+        }
+        val icon = label(app.emoji, 36f, false, Color.WHITE)
+        row.addView(icon); bounce(icon)
+        val texts = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            setPadding(dp(14), 0, dp(8), 0)
+        }
+        texts.addView(label(app.name, 21f, true, Color.WHITE).apply { gravity = Gravity.START })
+        texts.addView(label(app.tagline, 13f, false, 0xFFE0F2FE.toInt()).apply { gravity = Gravity.START })
+        row.addView(texts)
+        row.addView(label("›", 34f, true, Color.WHITE))
+        return row
+    }
+
+    private fun showDetail(app: StoreApp) {
+        val card = appCard(app)
+        val dialog = android.app.AlertDialog.Builder(this).setView(card).create()
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.show()
+        card.alpha = 0f; card.scaleX = 0.85f; card.scaleY = 0.85f; card.translationY = dp(60).toFloat()
+        card.animate().alpha(1f).scaleX(1f).scaleY(1f).translationY(0f)
+            .setDuration(550).setInterpolator(OvershootInterpolator(1.4f)).start()
     }
 
     private fun appCard(app: StoreApp): View {

@@ -291,7 +291,7 @@ class MainActivity : Activity() {
             clipToOutline = true
             layoutParams = LinearLayout.LayoutParams(dp(140), dp(140))
         }
-        box.addView(photo); bounce(photo)
+        box.addView(photo); 
         box.addView(label("MD SADIQUL ISLAM", 24f, true,
             if (dark) Color.WHITE else 0xFF0F172A.toInt()))
         box.addView(label("App Developer & Builder", 15f, true, 0xFF0A84FF.toInt()))
@@ -399,7 +399,7 @@ class MainActivity : Activity() {
                 orientation = GradientDrawable.Orientation.TL_BR }
             layoutParams = LinearLayout.LayoutParams(dp(84), dp(84))
         }
-        cell.addView(icon); bounce(icon)
+        cell.addView(icon); 
         cell.addView(label(app.name, 17f, true, if (dark) Color.WHITE else 0xFF0F172A.toInt()))
         cell.addView(label(app.tagline, 12f, false, 0xFF64748B.toInt()))
         val outer = LinearLayout(this).apply { setPadding(dp(6), dp(6), dp(6), dp(6)) }
@@ -432,7 +432,7 @@ class MainActivity : Activity() {
             }
             layoutParams = LinearLayout.LayoutParams(dp(68), dp(68))
         }
-        row.addView(icon); bounce(icon)
+        row.addView(icon); 
         val texts = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
@@ -479,7 +479,7 @@ class MainActivity : Activity() {
             setImageResource(app.iconRes); setColorFilter(Color.WHITE)
             layoutParams = LinearLayout.LayoutParams(dp(64), dp(64))
         }
-        card.addView(icon); bounce(icon)
+        card.addView(icon); 
         card.addView(label(app.name, 28f, true, Color.WHITE))
         card.addView(label(app.tagline, 15f, false, 0xFFE0F2FE.toInt()))
 

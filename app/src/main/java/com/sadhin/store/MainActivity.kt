@@ -261,7 +261,7 @@ class MainActivity : Activity() {
     private fun appCell(app: StoreApp): View {
         val cell = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
-            setPadding(dp(14), dp(18), dp(14), dp(18))
+            setPadding(dp(14), dp(16), dp(14), dp(16))
             background = GradientDrawable().apply {
                 cornerRadius = dp(22).toFloat(); setColor(0xFF17171F.toInt()) }
             elevation = dp(8).toFloat(); isClickable = true
@@ -278,14 +278,6 @@ class MainActivity : Activity() {
         cell.addView(icon); bounce(icon)
         cell.addView(label(app.name, 17f, true, Color.WHITE))
         cell.addView(label(app.tagline, 12f, false, 0xFFB8B8C4.toInt()))
-        cell.addView(label("5.0 ★ · Free", 12f, true, 0xFFFACC15.toInt()))
-        cell.addView(label("Install", 14f, true, 0xFF0B0B0F.toInt()).apply {
-            background = GradientDrawable().apply {
-                cornerRadius = dp(20).toFloat(); setColor(0xFFA8E6CF.toInt()) }
-            setPadding(dp(22), dp(9), dp(22), dp(9))
-            val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-            lp.setMargins(0, dp(8), 0, 0); layoutParams = lp
-        })
         val outer = LinearLayout(this).apply { setPadding(dp(6), dp(6), dp(6), dp(6)) }
         outer.addView(cell)
         cell.layoutParams = LinearLayout.LayoutParams(
@@ -434,7 +426,7 @@ class MainActivity : Activity() {
     }
 
     private fun bounce(view: View) {
-        ObjectAnimator.ofFloat(view, "translationY", 0f, -dp(10).toFloat(), 0f).apply {
+        ObjectAnimator.ofFloat(view, "translationY", 0f, -dp(3).toFloat(), 0f).apply {
             duration = 1600; repeatCount = ValueAnimator.INFINITE
             interpolator = DecelerateInterpolator(); start()
         }

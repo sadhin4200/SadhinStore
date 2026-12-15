@@ -87,7 +87,7 @@ class MainActivity : Activity() {
         navBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER
             setPadding(dp(14), dp(10), dp(14), dp(14))
-            background = GradientDrawable().apply { setColor(0x59FFFFFF.toInt()) }
+            background = GradientDrawable().apply { colors = intArrayOf(0x4DFFFFFF.toInt(), 0x1AFFFFFF.toInt()); orientation = GradientDrawable.Orientation.TL_BR; setStroke(dp(2), 0xB3FFFFFF.toInt()) }
         }
         outerLayout.addView(navBar)
         val frame = android.widget.FrameLayout(this)
@@ -156,7 +156,7 @@ class MainActivity : Activity() {
         content.removeAllViews(); navBar.removeAllViews()
         outerLayout.background = GradientDrawable().apply {
             colors = if (dark) intArrayOf(0xFF0B1030.toInt(), 0xFF2A0A4A.toInt(), 0xFF003A4A.toInt())
-                     else intArrayOf(0xFF7FB2FF.toInt(), 0xFFB18CFF.toInt(), 0xFFFFB37F.toInt(), 0xFF7FE0D4.toInt())
+                     else intArrayOf(0xFFFF7AC8.toInt(), 0xFFFF9E4F.toInt(), 0xFFFF4F4F.toInt(), 0xFFB44FFF.toInt())
             orientation = GradientDrawable.Orientation.TL_BR
         }
         navBar.background = GradientDrawable().apply {
@@ -214,7 +214,7 @@ class MainActivity : Activity() {
         val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
         listOf("Top charts", "New", "Featured").forEach { c ->
             chips.addView(label(c, 14f, true, 0xFF0F172A.toInt()).apply {
-                background = GradientDrawable().apply { cornerRadius = dp(22).toFloat(); setColor(0x59FFFFFF.toInt()) }
+                background = GradientDrawable().apply { cornerRadius = dp(22).toFloat(); colors = intArrayOf(0x4DFFFFFF.toInt(), 0x1AFFFFFF.toInt()); orientation = GradientDrawable.Orientation.TL_BR; setStroke(dp(2), 0xB3FFFFFF.toInt()) }
                 setPadding(dp(16), dp(10), dp(16), dp(10))
                 val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
                 lp.setMargins(dp(5), dp(12), dp(5), dp(6)); layoutParams = lp
@@ -250,7 +250,7 @@ class MainActivity : Activity() {
             hint = "Search apps..."; setTextColor(Color.WHITE); setHintTextColor(0xFF94A3B8.toInt())
             textSize = 17f; setPadding(dp(20), dp(16), dp(20), dp(16))
             background = GradientDrawable().apply {
-                cornerRadius = dp(28).toFloat(); setColor(0x59FFFFFF.toInt()) }
+                cornerRadius = dp(28).toFloat(); colors = intArrayOf(0x4DFFFFFF.toInt(), 0x1AFFFFFF.toInt()); orientation = GradientDrawable.Orientation.TL_BR; setStroke(dp(2), 0xB3FFFFFF.toInt()) }
             val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
             lp.setMargins(0, dp(16), 0, dp(10)); layoutParams = lp
         }
@@ -387,7 +387,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
             setPadding(dp(14), dp(16), dp(14), dp(16))
             background = GradientDrawable().apply {
-                cornerRadius = dp(22).toFloat(); setColor(0x59FFFFFF.toInt()) }
+                cornerRadius = dp(22).toFloat(); colors = intArrayOf(0x4DFFFFFF.toInt(), 0x1AFFFFFF.toInt()); orientation = GradientDrawable.Orientation.TL_BR; setStroke(dp(2), 0xB3FFFFFF.toInt()) }
             elevation = 0f; isClickable = true
             setOnClickListener { pressBounce(this); showDetail(app) }
         }
@@ -415,7 +415,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(18), dp(16), dp(18), dp(16))
             background = GradientDrawable().apply {
-                cornerRadius = dp(20).toFloat(); setColor(0x59FFFFFF.toInt())
+                cornerRadius = dp(20).toFloat(); colors = intArrayOf(0x4DFFFFFF.toInt(), 0x1AFFFFFF.toInt()); orientation = GradientDrawable.Orientation.TL_BR; setStroke(dp(2), 0xB3FFFFFF.toInt())
             }
             elevation = 0f
             val p = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)

@@ -86,7 +86,7 @@ class MainActivity : Activity() {
                 cornerRadius = dp(28).toFloat()
                 colors = app.colors
                 orientation = GradientDrawable.Orientation.TL_BR
-                setStroke(dp(1), 0x66FFFFFF)
+                setStroke(dp(1), 0x66FFFFFF.toInt())
             }
             elevation = dp(12).toFloat()
             val p = LinearLayout.LayoutParams(
@@ -126,8 +126,8 @@ class MainActivity : Activity() {
             text = "Share QR Link"
             textSize = 14f; setTextColor(Color.WHITE)
             background = GradientDrawable().apply {
-                cornerRadius = dp(24).toFloat(); setColor(0x33FFFFFF)
-                setStroke(dp(1), 0x88FFFFFF)
+                cornerRadius = dp(24).toFloat(); setColor(0x33FFFFFF.toInt())
+                setStroke(dp(1), 0x88FFFFFF.toInt())
             }
             val p = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)

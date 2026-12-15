@@ -158,8 +158,6 @@ class MainActivity : Activity() {
                 setColorFilter(if (i == tab) 0xFF7DD3FC.toInt() else 0xFFB8B8C4.toInt())
                 layoutParams = LinearLayout.LayoutParams(dp(30), dp(30))
             })
-            cell.addView(label(name, 14f, i == tab,
-                if (i == tab) 0xFF7DD3FC.toInt() else 0xFFB8B8C4.toInt()))
             navBar.addView(cell); animateIn(cell, i * 80L)
         }
     }

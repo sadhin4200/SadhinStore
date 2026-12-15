@@ -185,9 +185,16 @@ class MainActivity : Activity() {
         val suggested = label("Suggested for You", 20f, true, Color.WHITE).apply {
             gravity = Gravity.START; setPadding(dp(4), dp(14), 0, dp(4)) }
         content.addView(suggested); animateIn(suggested, 320)
-        apps.forEachIndexed { index, app ->
-            val row = appRow(app); content.addView(row)
-            animateIn(row, 350L + index * 150L)
+        apps.chunked(2).forEachIndexed { r, pair ->
+            val gridRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            pair.forEach { app ->
+                val cell = appCell(app)
+                cell.layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                gridRow.addView(cell)
+            }
+            if (pair.size == 1) gridRow.addView(View(this).apply {
+                layoutParams = LinearLayout.LayoutParams(0, 1, 1f) })
+            content.addView(gridRow); animateIn(gridRow, 350L + r * 180L)
         }
     }
 
@@ -246,6 +253,41 @@ class MainActivity : Activity() {
             val v = label(line, 16f, false, 0xFF7DD3FC.toInt()).apply { gravity = Gravity.START }
             content.addView(v); animateIn(v, 420L + i * 120L)
         }
+    }
+
+    private fun appCell(app: StoreApp): View {
+        val cell = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
+            setPadding(dp(14), dp(18), dp(14), dp(18))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(22).toFloat(); setColor(0xFF17171F.toInt()) }
+            elevation = dp(8).toFloat(); isClickable = true
+            setOnClickListener { pressBounce(this); showDetail(app) }
+        }
+        val icon = ImageView(this).apply {
+            setImageResource(app.iconRes); setColorFilter(Color.WHITE)
+            setPadding(dp(18), dp(18), dp(18), dp(18))
+            background = GradientDrawable().apply {
+                cornerRadius = dp(22).toFloat(); colors = app.colors
+                orientation = GradientDrawable.Orientation.TL_BR }
+            layoutParams = LinearLayout.LayoutParams(dp(84), dp(84))
+        }
+        cell.addView(icon); bounce(icon)
+        cell.addView(label(app.name, 17f, true, Color.WHITE))
+        cell.addView(label(app.tagline, 12f, false, 0xFFB8B8C4.toInt()))
+        cell.addView(label("5.0 ★ · Free", 12f, true, 0xFFFACC15.toInt()))
+        cell.addView(label("Install", 14f, true, 0xFF0B0B0F.toInt()).apply {
+            background = GradientDrawable().apply {
+                cornerRadius = dp(20).toFloat(); setColor(0xFFA8E6CF.toInt()) }
+            setPadding(dp(22), dp(9), dp(22), dp(9))
+            val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+            lp.setMargins(0, dp(8), 0, 0); layoutParams = lp
+        })
+        val outer = LinearLayout(this).apply { setPadding(dp(6), dp(6), dp(6), dp(6)) }
+        outer.addView(cell)
+        cell.layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        return outer
     }
 
     private fun appRow(app: StoreApp): View {

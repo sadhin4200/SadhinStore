@@ -87,7 +87,7 @@ class MainActivity : Activity() {
         navBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER
             setPadding(dp(14), dp(10), dp(14), dp(14))
-            background = GradientDrawable().apply { setColor(0xB8FFFFFF.toInt()) }
+            background = GradientDrawable().apply { setColor(0x59FFFFFF.toInt()) }
         }
         outerLayout.addView(navBar)
         val frame = android.widget.FrameLayout(this)
@@ -155,13 +155,13 @@ class MainActivity : Activity() {
     private fun render() {
         content.removeAllViews(); navBar.removeAllViews()
         outerLayout.background = GradientDrawable().apply {
-            colors = if (dark) intArrayOf(0xFF05070F.toInt(), 0xFF10182E.toInt(), 0xFF1A1030.toInt())
-                     else intArrayOf(0xFFDCE9FF.toInt(), 0xFFEEF3FF.toInt(), 0xFFFFE9D2.toInt())
+            colors = if (dark) intArrayOf(0xFF0B1030.toInt(), 0xFF2A0A4A.toInt(), 0xFF003A4A.toInt())
+                     else intArrayOf(0xFF7FB2FF.toInt(), 0xFFB18CFF.toInt(), 0xFFFFB37F.toInt(), 0xFF7FE0D4.toInt())
             orientation = GradientDrawable.Orientation.TL_BR
         }
         navBar.background = GradientDrawable().apply {
             cornerRadius = dp(36).toFloat()
-            setColor(if (dark) 0xB81E293B.toInt() else 0xCCFFFFFF.toInt())
+            setColor(if (dark) 0x661E293B.toInt() else 0x59FFFFFF.toInt())
             setStroke(dp(1), if (dark) 0x66FFFFFF.toInt() else 0xFFFFFFFF.toInt())
         }
         when (tab) {
@@ -214,7 +214,7 @@ class MainActivity : Activity() {
         val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
         listOf("Top charts", "New", "Featured").forEach { c ->
             chips.addView(label(c, 14f, true, 0xFF0F172A.toInt()).apply {
-                background = GradientDrawable().apply { cornerRadius = dp(22).toFloat(); setColor(0xB8FFFFFF.toInt()) }
+                background = GradientDrawable().apply { cornerRadius = dp(22).toFloat(); setColor(0x59FFFFFF.toInt()) }
                 setPadding(dp(16), dp(10), dp(16), dp(10))
                 val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
                 lp.setMargins(dp(5), dp(12), dp(5), dp(6)); layoutParams = lp
@@ -250,7 +250,7 @@ class MainActivity : Activity() {
             hint = "Search apps..."; setTextColor(Color.WHITE); setHintTextColor(0xFF94A3B8.toInt())
             textSize = 17f; setPadding(dp(20), dp(16), dp(20), dp(16))
             background = GradientDrawable().apply {
-                cornerRadius = dp(28).toFloat(); setColor(0xB8FFFFFF.toInt()) }
+                cornerRadius = dp(28).toFloat(); setColor(0x59FFFFFF.toInt()) }
             val lp = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
             lp.setMargins(0, dp(16), 0, dp(10)); layoutParams = lp
         }
@@ -279,10 +279,10 @@ class MainActivity : Activity() {
             setPadding(dp(24), dp(28), dp(24), dp(28))
             background = GradientDrawable().apply {
                 cornerRadius = dp(32).toFloat()
-                setColor(if (dark) 0xB81E293B.toInt() else 0xB8FFFFFF.toInt())
+                setColor(if (dark) 0x661E293B.toInt() else 0x59FFFFFF.toInt())
                 setStroke(dp(1), 0xFFFFFFFF.toInt())
             }
-            elevation = dp(14).toFloat()
+            elevation = 0f
         }
         val photo = ImageView(this).apply {
             setImageResource(R.drawable.about)
@@ -387,8 +387,8 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
             setPadding(dp(14), dp(16), dp(14), dp(16))
             background = GradientDrawable().apply {
-                cornerRadius = dp(22).toFloat(); setColor(0xB8FFFFFF.toInt()) }
-            elevation = dp(8).toFloat(); isClickable = true
+                cornerRadius = dp(22).toFloat(); setColor(0x59FFFFFF.toInt()) }
+            elevation = 0f; isClickable = true
             setOnClickListener { pressBounce(this); showDetail(app) }
         }
         val icon = ImageView(this).apply {
@@ -415,9 +415,9 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(18), dp(16), dp(18), dp(16))
             background = GradientDrawable().apply {
-                cornerRadius = dp(20).toFloat(); setColor(0xB8FFFFFF.toInt())
+                cornerRadius = dp(20).toFloat(); setColor(0x59FFFFFF.toInt())
             }
-            elevation = dp(10).toFloat()
+            elevation = 0f
             val p = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
             p.setMargins(0, dp(8), 0, dp(8)); layoutParams = p
             isClickable = true
@@ -470,7 +470,7 @@ class MainActivity : Activity() {
                 orientation = GradientDrawable.Orientation.TL_BR
                 setStroke(dp(1), 0x66FFFFFF.toInt())
             }
-            elevation = dp(12).toFloat()
+            elevation = 0f
             val p = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
             p.setMargins(0, dp(14), 0, dp(14)); layoutParams = p

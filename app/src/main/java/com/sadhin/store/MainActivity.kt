@@ -91,9 +91,12 @@ class MainActivity : Activity() {
                 android.widget.FrameLayout.LayoutParams.MATCH_PARENT)
         }
         val hammer = ImageView(this).apply {
-            setImageResource(R.drawable.ic_hammer); setColorFilter(0xFFF59E0B.toInt())
-            layoutParams = LinearLayout.LayoutParams(dp(110), dp(110))
-            pivotX = dp(20).toFloat(); pivotY = dp(90).toFloat()
+            setImageResource(R.drawable.logo)
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            background = GradientDrawable().apply { cornerRadius = dp(36).toFloat() }
+            clipToOutline = true
+            layoutParams = LinearLayout.LayoutParams(dp(170), dp(170))
+            pivotX = dp(40).toFloat(); pivotY = dp(140).toFloat()
             rotation = -38f; alpha = 0f; translationY = -dp(50).toFloat()
         }
         val ring = View(this).apply {

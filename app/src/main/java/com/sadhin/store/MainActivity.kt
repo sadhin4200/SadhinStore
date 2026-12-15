@@ -41,7 +41,7 @@ class MainActivity : Activity() {
             "https://github.com/sadhin4200/MemeKeys/releases/download/latest/MemeKeys.apk",
             intArrayOf(0xFF7C3AED.toInt(), 0xFFDB2777.toInt())),
         StoreApp("Sadhin Build", "This store itself — share it with anyone", "🏪",
-            "https://github.com/sadhin4200/SadhinStore/releases/download/latest/SadhinBuild.apk",
+            "https://github.com/sadhin4200/SadhinStore/releases/download/latest/SadhinStore.apk",
             intArrayOf(0xFF0F766E.toInt(), 0xFF38BDF8.toInt()))
     )
 

@@ -1,4 +1,12 @@
+import java.util.Base64
+import java.io.File
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
+tasks.register("decodeBrandAssets") { doLast {
+ val out = File(projectDir, "src/main/res/drawable-nodpi"); out.mkdirs()
+ val b64 = File(projectDir, "../brand/logo.jpg.b64")
+ if (b64.exists()) File(out, "logo.jpg").writeBytes(Base64.getMimeDecoder().decode(b64.readText()))
+}}
+tasks.named("preBuild") { dependsOn("decodeBrandAssets") }
 android { namespace="com.sadhin.store"; compileSdk=34
  defaultConfig { applicationId="com.sadhin.store"; minSdk=26; targetSdk=34; versionCode=1; versionName="1.0" }
  buildTypes { release { isMinifyEnabled=false } }

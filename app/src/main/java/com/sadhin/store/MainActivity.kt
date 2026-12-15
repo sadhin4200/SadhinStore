@@ -71,7 +71,7 @@ class MainActivity : Activity() {
         scroll.addView(content); outer.addView(scroll)
         navBar = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER
-            setPadding(dp(10), dp(14), dp(10), dp(18))
+            setPadding(dp(10), dp(10), dp(10), dp(12))
             background = GradientDrawable().apply { setColor(0xFF17171F.toInt()) }
         }
         outer.addView(navBar)
@@ -153,9 +153,9 @@ class MainActivity : Activity() {
             cell.addView(ImageView(this).apply {
                 setImageResource(icon)
                 setColorFilter(if (i == tab) 0xFF7DD3FC.toInt() else 0xFFB8B8C4.toInt())
-                layoutParams = LinearLayout.LayoutParams(dp(38), dp(38))
+                layoutParams = LinearLayout.LayoutParams(dp(30), dp(30))
             })
-            cell.addView(label(name, 15f, i == tab,
+            cell.addView(label(name, 14f, i == tab,
                 if (i == tab) 0xFF7DD3FC.toInt() else 0xFFB8B8C4.toInt()))
             navBar.addView(cell); animateIn(cell, i * 80L)
         }
